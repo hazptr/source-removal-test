@@ -28,6 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      contents: write # Converting a PR to draft needs it
       pull-requests: write # Comment on the PR and move it to draft
     steps:
       - name: Check the testing and review boxes
@@ -58,6 +59,7 @@ jobs:
             exit 0
           fi
 
+          gh pr ready "$PR" --repo "$REPO" --undo
           body="$marker
           This PR was moved to draft. Before marking it ready for review:
 
@@ -69,6 +71,5 @@ jobs:
           else
             gh api --silent "repos/$REPO/issues/$PR/comments" -f body="$body"
           fi
-          gh pr ready "$PR" --repo "$REPO" --undo
           echo "::error::The PR checklist isn't complete"
           exit 1
