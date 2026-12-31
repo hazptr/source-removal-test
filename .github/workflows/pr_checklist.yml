@@ -2,7 +2,7 @@ name: PR checklist
 
 on:
   # Runs without approval for first-time contributors. Never check out or run the PR's code here.
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
+  pull_request:
     types: [ opened, edited, reopened, ready_for_review ]
     paths:
       - 'src/**'
